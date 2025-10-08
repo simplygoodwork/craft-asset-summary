@@ -1,0 +1,45 @@
+{
+    "name": "simplygoodwork/craft-asset-summary",
+    "description": "Utility to show total asset storage and large files",
+    "type": "craft-plugin",
+    "license": "mit",
+    "authors": [
+        {
+            "name": "Good Work",
+            "homepage": "https://simplygoodwork.com"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/simplygoodwork/craft-asset-summary/issues?state=open",
+        "source": "https://github.com/simplygoodwork/craft-asset-summary",
+        "docs": "https://github.com/simplygoodwork/craft-asset-summary",
+        "rss": "https://github.com/simplygoodwork/craft-asset-summary/releases.atom"
+    },
+    "require": {
+        "php": ">=8.0.2",
+        "craftcms/cms": "^4.16.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "simplygoodwork\\assetsummary\\": "src/"
+        }
+    },
+    "extra": {
+        "name": "Asset Summary",
+        "handle": "asset-summary",
+        "developer": "Good Work",
+		"developerUrl": "https://simplygoodwork.com",
+        "documentationUrl": "https://github.com/simplygoodwork/craft-asset-summary",
+        "class": "simplygoodwork\\assetsummary\\AssetSummary"
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.0.2"
+        },
+        "allow-plugins": {
+            "yiisoft/yii2-composer": true,
+            "craftcms/plugin-installer": true
+        }
+    }
+}

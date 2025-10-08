@@ -1,0 +1,13 @@
+{
+  "pluginName": "Asset Summary",
+  "pluginDescription": "Utility to show total asset storage and large files.",
+  "pluginVersion": "4.0.0",
+  "pluginAuthorName": "Good Work",
+  "pluginVendorName": "simplygoodwork",
+  "pluginAuthorUrl": "https://simplygoodwork.com",
+  "pluginAuthorGithub": "https://github.com/simplygoodwork",
+  "codeComments": "yes",
+  "pluginComponents": [
+    "utilities"
+  ]
+}

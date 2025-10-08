@@ -1,0 +1,77 @@
+{% import "_includes/forms" as forms %}
+
+<div class="asset-summary-utility">
+    <h2>Asset Volumes</h2>
+
+	{% if volumeData|length %}
+		<table class="data fullwidth fixed-layout" dir="ltr">
+			<thead>
+				<tr>
+					<th>{{ "Volume Name"|t('asset-summary') }}</th>
+					<th class="rightalign">{{ "Asset Count"|t('asset-summary') }}</th>
+					<th class="rightalign">{{ "Size"|t('asset-summary') }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% for volume in volumeData|sort((a, b) => a.name <=> b.name) %}
+				<tr>
+					<td>{{ volume.name }}</td>
+					<td class="light rightalign">{{ volume.assetCount|number_format(0) }}</td>
+					<td class="light rightalign">{{ volume.size|filesize(2) }}</td>
+				</tr>
+				{% endfor %}
+			</tbody>
+			<tfoot>
+				<tr>
+					<td><strong>{{ "Total"|t('asset-summary') }}</strong></td>
+					<td class="rightalign"><strong>{{ totalAssets|number_format(0) }}</strong></td>
+					<td class="rightalign"><strong>{{ totalSize|filesize(2) }}</strong></td>
+				</tr>
+			</tfoot>
+		</table>
+	{% else %}
+		<p>{{ "No asset volumes found."|t('asset-summary') }}</p>
+	{% endif %}
+
+	<h2 style="margin-top: 48px;">Assets by Media Type, showing 10 largest files</h2>
+
+	{% if mediaTypeData|length %}
+		<table class="data fullwidth fixed-layout" dir="ltr">
+			<thead>
+				<tr>
+					<th>{{ "Media Type"|t('asset-summary') }}</th>
+					<th class="rightalign">{{ "Asset Count"|t('asset-summary') }}</th>
+					<th class="rightalign">{{ "Size"|t('asset-summary') }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{% set mediaTypeTotal = 0 %}
+				{% set mediaTypeTotalSize = 0 %}
+				{% for item in mediaTypeData %}
+				{% set mediaTypeTotal = mediaTypeTotal + item.count %}
+				{% set mediaTypeTotalSize = mediaTypeTotalSize + item.size %}
+				<tr>
+					<td><strong>{{ item.type }}</strong></td>
+					<td class="rightalign"><strong>{{ item.count|number_format(0) }}</strong></td>
+					<td class="rightalign"><strong>{{ item.size|filesize(2) }}</strong></td>
+				</tr>
+				{% if item.topFiles|length > 0 %}
+					{% for file in item.topFiles %}
+					<tr>
+						<td colspan="2" style="padding-left: 2em;"><a href="{{ url(file.cpEditUrl) }}">{{ file.filename }}</a></td>
+						<td class="light rightalign">{{ file.size|filesize(2) }}</td>
+					</tr>
+					{% endfor %}
+				{% endif %}
+				{% endfor %}
+			</tbody>
+			<tfoot>
+				<tr>
+					<td><strong>{{ "Total"|t('asset-summary') }}</strong></td>
+					<td class="rightalign"><strong>{{ mediaTypeTotal|number_format(0) }}</strong></td>
+					<td class="rightalign"><strong>{{ mediaTypeTotalSize|filesize(2) }}</strong></td>
+				</tr>
+			</tfoot>
+		</table>
+	{% endif %}
+</div>
