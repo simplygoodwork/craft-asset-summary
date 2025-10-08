@@ -1,4 +1,4 @@
-# Asset Summary plugin for Craft CMS 4.x
+# Asset Summary plugin for Craft CMS 5.x
 
 Utility to show total asset storage and large files. This is just based on filesizes stored in the database to give a guide and not a substitute for checking actual storage on your Asset hosting platform. If you're using native Craft CMS transforms, then your Asset storage will be higher.
 
@@ -6,7 +6,7 @@ Utility to show total asset storage and large files. This is just based on files
 
 ## Requirements
 
-This plugin requires Craft CMS 4.16.0 or later, and PHP 8.0.2 or later.
+This plugin requires Craft CMS 5.0 or later, and PHP 8.2 or later.
 
 ## Installation
 
