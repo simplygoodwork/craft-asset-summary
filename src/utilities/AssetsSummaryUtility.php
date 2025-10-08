@@ -21,7 +21,7 @@ class AssetsSummaryUtility extends Utility
         return 'assets-summary';
     }
 
-	public static function iconPath(): ?string
+	public static function icon(): ?string
     {
         return Craft::getAlias('@vendor/simplygoodwork/craft-asset-summary/src/icon-mask.svg');
     }
