@@ -37,3 +37,8 @@ Go to the Plugin Store in your project’s Control Panel and search for “Asset
 Go to **Utilities > Asset Summary** in the Craft Control panel to see an overview of Asset Storage.
 
 ![Screenshot](resources/img/screenshot.png)
+
+
+---
+
+Brought to you by [Good Work](https://simplygoodwork.com).
