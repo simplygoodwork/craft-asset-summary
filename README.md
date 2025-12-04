@@ -1,8 +1,9 @@
-# Asset Summary plugin for Craft CMS 5.x
+<img src="resources/img/plugin-logo.png" width="100" height="100" alt="Asset Summary icon"></p>
+
+# Asset Summary
+## Plugin for Craft CMS 5.x
 
 Utility to show total asset storage and large files. This is just based on filesizes stored in the database to give a guide and not a substitute for checking actual storage on your Asset hosting platform. If you're using native Craft CMS transforms, then your Asset storage will be higher.
-
-![Icon](resources/img/plugin-logo.png)
 
 ## Requirements
 
