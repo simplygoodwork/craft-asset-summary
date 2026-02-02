@@ -5,6 +5,7 @@ namespace simplygoodwork\assetsummary\utilities;
 use Craft;
 use craft\base\Utility;
 use craft\elements\Asset;
+use craft\helpers\Assets;
 
 /**
  * Assets Summary Utility
@@ -92,11 +93,11 @@ class AssetsSummaryUtility extends Utility
     private static function getMediaTypeDataWithTopFiles($db): array
     {
         // Define media type categories based on Craft's kind column values
-        $categories = [
-            'Image' => 'image',
-            'Video' => 'video',
-            'PDF' => 'pdf',
-        ];
+        // (including extra types configured using GeneralConfig::extraFileKinds)
+        $categories = [];
+        foreach (Assets::getFileKinds() as $key => $fileKind) {
+            $categories[$fileKind['label']] = $key;
+        }
 
         $results = [];
 
@@ -119,6 +120,11 @@ class AssetsSummaryUtility extends Utility
                 [':kind' => $kindValue]
             )->queryAll();
 
+            // Ignore 0 counts
+            if ($result['assetCount'] == 0) {
+                continue;
+            }
+
             $results[$type] = [
                 'type' => $type,
                 'count' => (int)$result['assetCount'],
@@ -135,21 +141,29 @@ class AssetsSummaryUtility extends Utility
         }
 
         // Get "Other" by excluding known types
+        $notInKeysArray = [];
+        $notInParams = [];
+        foreach ($categories as $category) {
+            $notInKeysArray[] = ':not_in_' . count($notInKeysArray);
+            $notInParams[end($notInKeysArray)] = $category;
+        }
+        $notInKeys = implode(', ', $notInKeysArray);
+
         $result = $db->createCommand(
             'SELECT COUNT(*) as assetCount, COALESCE(SUM(size), 0) as totalSize
              FROM {{%assets}}
-             WHERE kind NOT IN (:image, :video, :pdf)',
-            [':image' => 'image', ':video' => 'video', ':pdf' => 'pdf']
+             WHERE kind NOT IN (' . $notInKeys . ')',
+            $notInParams
         )->queryOne();
 
         // Get top 5 largest files for "Other"
         $topFiles = $db->createCommand(
             'SELECT id, filename, size
              FROM {{%assets}}
-             WHERE kind NOT IN (:image, :video, :pdf)
+             WHERE kind NOT IN (' . $notInKeys . ')
              ORDER BY size DESC
              LIMIT 10',
-            [':image' => 'image', ':video' => 'video', ':pdf' => 'pdf']
+            $notInParams
         )->queryAll();
 
         $results['Other'] = [
